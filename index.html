@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1A2B4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Guia do Colaborador – França Imobiliária</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C0392B;
+  --red-light: #e74c3c;
+  --red-bg: #FDF2F2;
+  --navy: #1A2B4A;
+  --navy-mid: #2C3E6B;
+  --navy-light: #EEF2F7;
+  --white: #FFFFFF;
+  --gray: #F7F8FA;
+  --text: #2D2D2D;
+  --text-light: #6B7280;
+  --border: #E5E9F0;
+  --shadow: 0 2px 16px rgba(26,43,74,0.10);
+  --shadow-lg: 0 8px 32px rgba(26,43,74,0.14);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: var(--white);
+  border-bottom: 2px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+  padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+  box-shadow: 0 2px 12px rgba(26,43,74,0.07);
+}
+.header-logo {
+  display: flex; align-items: center; gap: 10px; cursor: pointer;
+}
+.logo-svg { width: 36px; height: 32px; }
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 2px;
+}
+.header-right { display: flex; align-items: center; gap: 8px; }
+.btn-back {
+  display: none; align-items: center; gap: 6px;
+  background: var(--navy-light); border: none;
+  color: var(--navy); font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 500;
+  padding: 7px 14px; border-radius: 20px; cursor: pointer;
+  transition: all .2s;
+}
+.btn-back:hover { background: var(--navy); color: #fff; }
+.btn-back.visible { display: flex; }
+.btn-search {
+  background: none; border: 1.5px solid var(--border);
+  border-radius: 20px; padding: 6px 14px;
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text-light);
+  cursor: pointer; transition: all .2s;
+}
+.btn-search:hover { border-color: var(--red); color: var(--red); }
+
+/* ===== SEARCH OVERLAY ===== */
+.search-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(26,43,74,0.55); backdrop-filter: blur(4px);
+}
+.search-overlay.visible { display: flex; align-items: flex-start; justify-content: center; padding-top: 80px; }
+.search-box {
+  background: #fff; border-radius: 16px; padding: 20px;
+  width: 90%; max-width: 560px;
+  box-shadow: var(--shadow-lg);
+  animation: fadeDown .2s ease;
+}
+@keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+.search-input-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.search-input-wrap svg { color: var(--text-light); flex-shrink:0; }
+.search-input {
+  flex: 1; border: none; outline: none;
+  font-family: 'DM Sans', sans-serif; font-size: 16px; color: var(--text);
+}
+.search-input::placeholder { color: var(--text-light); }
+.search-close { background: none; border: none; cursor: pointer; color: var(--text-light); font-size: 20px; line-height:1; }
+.search-results { max-height: 320px; overflow-y: auto; }
+.search-result-item {
+  padding: 10px 12px; border-radius: 8px; cursor: pointer;
+  transition: background .15s; display: flex; align-items: center; gap: 10px;
+}
+.search-result-item:hover { background: var(--navy-light); }
+.search-result-item .tag {
+  font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 10px;
+  background: var(--navy-light); color: var(--navy); white-space: nowrap;
+}
+.search-result-item .label { font-size: 14px; color: var(--text); }
+.search-empty { text-align: center; color: var(--text-light); font-size: 14px; padding: 20px 0; }
+
+/* ===== HOME SCREEN ===== */
+.screen { display: none; padding: 20px; max-width: 900px; margin: 0 auto; }
+.screen.active { display: block; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1d3461 100%);
+  border-radius: 20px; padding: 36px 32px; margin-bottom: 28px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(192,57,43,0.15);
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -60px; left: 30%;
+  width: 140px; height: 140px; border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.hero-sub { font-size: 11px; font-weight: 600; letter-spacing: 3px; color: var(--red-light); text-transform: uppercase; margin-bottom: 8px; }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 5vw, 34px); color: #fff;
+  line-height: 1.2; margin-bottom: 10px;
+}
+.hero h1 span { color: var(--red-light); }
+.hero p { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.6; max-width: 400px; }
+.hero-tagline {
+  margin-top: 18px; display: inline-block;
+  font-style: italic; font-size: 13px; color: rgba(255,255,255,0.5);
+}
+
+/* Section grid */
+.section-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 2px; color: var(--text-light);
+  text-transform: uppercase; margin-bottom: 14px; padding-left: 2px;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px; margin-bottom: 28px;
+}
+.card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 18px 18px 16px;
+  cursor: pointer; transition: all .22s; position: relative; overflow: hidden;
+}
+.card:hover { border-color: var(--navy); box-shadow: var(--shadow); transform: translateY(-2px); }
+.card-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 12px; font-size: 20px;
+}
+.card-icon.navy { background: var(--navy-light); }
+.card-icon.red { background: var(--red-bg); }
+.card h3 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+.card p { font-size: 12px; color: var(--text-light); line-height: 1.5; }
+.card-arrow {
+  position: absolute; right: 16px; bottom: 16px;
+  color: var(--border); font-size: 16px; transition: all .2s;
+}
+.card:hover .card-arrow { color: var(--navy); transform: translateX(3px); }
+
+/* ===== DETAIL SCREEN ===== */
+.detail-header {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 24px; padding-bottom: 18px;
+  border-bottom: 1.5px solid var(--border);
+}
+.detail-icon {
+  width: 50px; height: 50px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+.detail-icon.navy { background: var(--navy-light); }
+.detail-icon.red { background: var(--red-bg); }
+.detail-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--navy); line-height: 1.2; }
+.detail-subtitle { font-size: 12px; color: var(--text-light); margin-top: 3px; }
+
+/* Read button */
+.btn-read {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1.5px solid var(--border); background: var(--white);
+  color: var(--text-light); font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 500; padding: 6px 14px;
+  border-radius: 20px; cursor: pointer; transition: all .2s; margin-left: auto;
+}
+.btn-read:hover { border-color: var(--navy); color: var(--navy); }
+.btn-read.read { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* Content blocks */
+.content-block { margin-bottom: 22px; }
+.content-block h2 {
+  font-size: 16px; font-weight: 600; color: var(--navy);
+  margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.content-block h2::before {
+  content: ''; width: 3px; height: 16px; border-radius: 2px;
+  background: var(--red); display: block; flex-shrink: 0;
+}
+.content-block p { font-size: 14px; color: var(--text); line-height: 1.7; margin-bottom: 8px; }
+
+/* Pillars layout */
+.pillars-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;
+}
+.pillar-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 16px; transition: all .2s;
+}
+.pillar-card:hover { border-color: var(--navy); box-shadow: var(--shadow); }
+.pillar-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700; color: var(--red);
+  line-height: 1; margin-bottom: 6px;
+}
+.pillar-card h4 { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.pillar-card p { font-size: 12px; color: var(--text-light); line-height: 1.5; }
+
+/* Values grid */
+.values-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px;
+}
+.value-card {
+  background: var(--navy-light); border-radius: 12px; padding: 16px; text-align: center;
+}
+.value-icon { font-size: 24px; margin-bottom: 8px; }
+.value-card h4 { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+.value-card p { font-size: 11px; color: var(--text-light); line-height: 1.5; }
+
+/* Org levels */
+.org-level {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px; background: var(--gray);
+  border-radius: 12px; margin-bottom: 10px; border-left: 3px solid var(--navy);
+}
+.org-level.red-border { border-left-color: var(--red); }
+.org-level-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+.org-level h4 { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+.org-level p { font-size: 12px; color: var(--text-light); line-height: 1.5; }
+
+/* Goals */
+.goal-item {
+  border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 10px;
+}
+.goal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; background: var(--navy);
+}
+.goal-header h4 { font-size: 13px; font-weight: 600; color: #fff; }
+.goal-weight {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; color: var(--red-light);
+}
+.goal-body { padding: 14px 16px; background: var(--white); }
+.goal-body p { font-size: 13px; color: var(--text); line-height: 1.6; margin-bottom: 6px; }
+.goal-indicator {
+  font-size: 11px; color: var(--text-light); font-style: italic;
+  padding-top: 8px; border-top: 1px solid var(--border); margin-top: 8px;
+  display: flex; gap: 6px; align-items: flex-start;
+}
+
+/* Competency list */
+.comp-list { display: flex; flex-direction: column; gap: 8px; }
+.comp-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px; background: var(--gray); border-radius: 10px;
+}
+.comp-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--navy); color: #fff;
+  font-size: 11px; font-weight: 700; display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+}
+.comp-item h5 { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+.comp-item p { font-size: 12px; color: var(--text-light); line-height: 1.5; }
+
+/* Bonus table */
+.bonus-table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; }
+.bonus-table th {
+  background: var(--navy); color: #fff;
+  font-size: 12px; font-weight: 600;
+  padding: 10px 14px; text-align: left;
+}
+.bonus-table td {
+  padding: 10px 14px; font-size: 13px; border-bottom: 1px solid var(--border);
+}
+.bonus-table tr:last-child td { border-bottom: none; }
+.bonus-table tr:nth-child(even) td { background: var(--gray); }
+.bonus-tag {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 600;
+  background: var(--red-bg); color: var(--red);
+}
+
+/* ===== GLOSSARY ===== */
+.gloss-search {
+  width: 100%; border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 10px 14px; font-family: 'DM Sans', sans-serif;
+  font-size: 14px; outline: none; margin-bottom: 18px;
+  transition: border-color .2s;
+}
+.gloss-search:focus { border-color: var(--navy); }
+.gloss-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px;
+}
+.gloss-item {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 16px; transition: all .2s;
+}
+.gloss-item:hover { border-color: var(--navy); box-shadow: var(--shadow); }
+.gloss-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.gloss-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.gloss-icon.navy { background: var(--navy-light); }
+.gloss-icon.red { background: var(--red-bg); }
+.gloss-term { font-size: 13px; font-weight: 600; color: var(--navy); }
+.gloss-item p { font-size: 12px; color: var(--text-light); line-height: 1.6; }
+
+/* People grid */
+.people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.person-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 20px 16px; text-align: center;
+}
+.person-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--navy); display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin: 0 auto 12px;
+}
+.person-card h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+.person-card .role { font-size: 11px; font-weight: 600; color: var(--red); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.person-card p { font-size: 12px; color: var(--text-light); line-height: 1.5; }
+
+/* Services */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.service-card {
+  border: 1.5px solid var(--border); border-radius: 14px; padding: 20px 16px;
+  border-top: 3px solid var(--red);
+}
+.service-card .svc-icon { font-size: 28px; margin-bottom: 10px; }
+.service-card h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.service-card p { font-size: 12px; color: var(--text-light); line-height: 1.5; }
+
+/* Badge read */
+.read-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; font-weight: 600; padding: 3px 9px;
+  border-radius: 20px; background: #e6f9f0; color: #27ae60;
+}
+
+/* Tab bar for detail */
+.tab-bar {
+  display: flex; gap: 0; margin-bottom: 22px;
+  border-bottom: 1.5px solid var(--border); overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  background: none; border: none; padding: 10px 16px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px;
+  font-weight: 500; color: var(--text-light); cursor: pointer;
+  white-space: nowrap; border-bottom: 2px solid transparent;
+  margin-bottom: -1.5px; transition: all .2s;
+}
+.tab-btn.active { color: var(--navy); border-bottom-color: var(--navy); font-weight: 600; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Responsive */
+@media (max-width: 500px) {
+  .screen { padding: 14px; }
+  .hero { padding: 24px 20px; }
+  .cards-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pillars-grid, .values-grid { grid-template-columns: 1fr 1fr; }
+  .gloss-grid { grid-template-columns: 1fr; }
+  .people-grid { grid-template-columns: 1fr 1fr; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Animations */
+.screen.active { animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-logo" onclick="goHome()">
+    <svg class="logo-svg" viewBox="0 0 60 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M30 4L4 26H12V50H26V36H34V50H48V26H56L30 4Z" fill="#1A2B4A"/>
+      <path d="M30 4L4 26H12V50H26V36H34V50H48V26H56L30 4Z" fill="none" stroke="#C0392B" stroke-width="0"/>
+      <polygon points="16,8 30,4 44,8 44,26 56,26 30,4 4,26 16,26" fill="#C0392B"/>
+    </svg>
+    <span class="logo-text">FRANÇA</span>
+  </div>
+  <div class="header-right">
+    <button class="btn-back" id="btnBack" onclick="goHome()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      Início
+    </button>
+    <button class="btn-search" onclick="openSearch()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Pesquisar
+    </button>
+  </div>
+</header>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay" onclick="closeSearchIfOut(event)">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="search-input" id="searchInput" placeholder="Pesquise por cargo, competência, meta..." oninput="doSearch()" autofocus>
+      <button class="search-close" onclick="closeSearch()">✕</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <div class="search-empty">Digite para pesquisar conteúdo do guia</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= HOME ========================= -->
+<div class="screen active" id="screenHome">
+  <div class="hero">
+    <div class="hero-sub">França Imobiliária</div>
+    <h1>Guia do <span>Colaborador</span></h1>
+    <p>Tudo o que você precisa saber sobre nossa cultura, valores e responsabilidades em um só lugar.</p>
+    <span class="hero-tagline">A gente facilita, você realiza!</span>
+  </div>
+
+  <div class="section-label">Institucional</div>
+  <div class="cards-grid">
+    <div class="card" onclick="openScreen('screenHistory')">
+      <div class="card-icon navy">👥</div>
+      <h3>Nossa História</h3>
+      <p>Conheça os fundadores e a trajetória da França</p>
+      <span class="card-arrow">→</span>
+    </div>
+    <div class="card" onclick="openScreen('screenWhatWeDo')">
+      <div class="card-icon red">🏢</div>
+      <h3>O Que Fazemos</h3>
+      <p>Vendas, locação e administração de imóveis</p>
+      <span class="card-arrow">→</span>
+    </div>
+    <div class="card" onclick="openScreen('screenMVV')">
+      <div class="card-icon navy">🎯</div>
+      <h3>Missão, Visão e Valores</h3>
+      <p>Propósito e princípios que nos guiam</p>
+      <span class="card-arrow">→</span>
+    </div>
+    <div class="card" onclick="openScreen('screenCulture')">
+      <div class="card-icon red">🌟</div>
+      <h3>Cultura e Pilares</h3>
+      <p>Nossa cultura e metodologia dos 5 pilares</p>
+      <span class="card-arrow">→</span>
+    </div>
+    <div class="card" onclick="openScreen('screenOrg')">
+      <div class="card-icon navy">🏛️</div>
+      <h3>Estrutura Organizacional</h3>
+      <p>Hierarquia e organograma da empresa</p>
+      <span class="card-arrow">→</span>
+    </div>
+    <div class="card" onclick="openScreen('screenGoals')">
+      <div class="card-icon red">📊</div>
+      <h3>Sistema de Metas</h3>
+      <p>Modelo de metas trimestrais e bonificações</p>
+      <span class="card-arrow">→</span>
+    </div>
+  </div>
+
+  <div class="section-label">Cargos e Funções</div>
+  <div class="cards-grid">
+    <div class="card" onclick="openScreen('screenMotoboy')">
+      <div class="card-icon red">🏍️</div>
+      <h3>Motoboy</h3>
+      <p>Entregas, documentos e suporte operacional externo</p>
+      <span class="card-arrow">→</span>
+    </div>
+    <div class="card" onclick="openScreen('screenCaptadorExt')">
+      <div class="card-icon navy">🗺️</div>
+      <h3>Captador Externo</h3>
+      <p>Prospecção ativa de imóveis em campo</p>
+      <span class="card-arrow">→</span>
+    </div>
+    <div class="card" onclick="openScreen('screenAssistente')">
+      <div class="card-icon red">📋</div>
+      <h3>Assistente de Captação</h3>
+      <p>Cadastro, avaliação e qualificação de imóveis</p>
+      <span class="card-arrow">→</span>
+    </div>
+    <div class="card" onclick="openScreen('screenSupervisor')">
+      <div class="card-icon navy">👔</div>
+      <h3>Supervisor de Captação</h3>
+      <p>Liderança da equipe e gestão do portfólio</p>
+      <span class="card-arrow">→</span>
+    </div>
+  </div>
+
+  <div class="section-label">Referência</div>
+  <div class="cards-grid">
+    <div class="card" onclick="openScreen('screenGlossary')">
+      <div class="card-icon navy">📖</div>
+      <h3>Glossário</h3>
+      <p>Termos, siglas e ferramentas explicados</p>
+      <span class="card-arrow">→</span>
+    </div>
+    <div class="card" onclick="openScreen('screenTerm')">
+      <div class="card-icon red">✍️</div>
+      <h3>Termo de Compromisso</h3>
+      <p>Declaração de ciência e comprometimento</p>
+      <span class="card-arrow">→</span>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= HISTÓRIA ========================= -->
+<div class="screen" id="screenHistory">
+  <div class="detail-header">
+    <div class="detail-icon navy">👥</div>
+    <div><div class="detail-title">Nossa História</div><div class="detail-subtitle">Quem conduz a França Imobiliária</div></div>
+    <button class="btn-read" id="readHistory" onclick="toggleRead('readHistory','screenHistory')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Marcar como lido
+    </button>
+  </div>
+  <div class="people-grid">
+    <div class="person-card">
+      <div class="person-avatar">👨‍💼</div>
+      <h4>Carlos França</h4>
+      <div class="role">Idealizador & Founder</div>
+      <p>Nascido no Rio de Janeiro, fundou a Imobiliária França em 1994 com o propósito de ajudar pessoas a realizarem seus sonhos por meio do imóvel ideal. Construiu uma trajetória de confiança, excelência no atendimento e impacto positivo nas cidades onde atua.</p>
+    </div>
+    <div class="person-card">
+      <div class="person-avatar">👩‍💼</div>
+      <h4>Carla França</h4>
+      <div class="role">CEO</div>
+      <p>Presente desde a fundação, Carla lidera a gestão financeira e os processos operacionais. Com visão estratégica, comprometimento e zelo, assegura o equilíbrio, a saúde financeira e a eficiência da empresa.</p>
+    </div>
+    <div class="person-card">
+      <div class="person-avatar">👨‍💼</div>
+      <h4>Rodrigo França</h4>
+      <div class="role">Expansão e Novos Negócios</div>
+      <p>Responsável por impulsionar o crescimento da Imobiliária França. Com visão estratégica e espírito empreendedor, lidera a expansão da marca, desenvolve novos negócios e fortalece parcerias alinhadas aos valores da empresa.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= O QUE FAZEMOS ========================= -->
+<div class="screen" id="screenWhatWeDo">
+  <div class="detail-header">
+    <div class="detail-icon red">🏢</div>
+    <div><div class="detail-title">O Que Fazemos</div><div class="detail-subtitle">Nossos serviços e áreas de atuação</div></div>
+    <button class="btn-read" id="readWhatWeDo" onclick="toggleRead('readWhatWeDo','screenWhatWeDo')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Marcar como lido
+    </button>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="svc-icon">🏠</div>
+      <h4>Vendas</h4>
+      <p>Realizamos sonhos, conectamos investidores a boas oportunidades e empresas aos seus espaços ideais. Atuamos com lançamentos, imóveis prontos e de terceiros, sempre com segurança, transparência e foco no melhor negócio.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">🔑</div>
+      <h4>Locação</h4>
+      <p>Conectamos proprietários e inquilinos com agilidade, segurança e responsabilidade. Facilitamos a locação de imóveis residenciais e comerciais com atendimento humanizado e suporte em cada etapa.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">📂</div>
+      <h4>Administração de Imóveis</h4>
+      <p>Gerenciamos imóveis para locação com eficiência, segurança e tranquilidade. Cuidamos de contratos, recebimentos, manutenções e do relacionamento com inquilinos, garantindo a valorização do patrimônio.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= MVV ========================= -->
+<div class="screen" id="screenMVV">
+  <div class="detail-header">
+    <div class="detail-icon navy">🎯</div>
+    <div><div class="detail-title">Missão, Visão e Valores</div><div class="detail-subtitle">Nosso propósito e princípios</div></div>
+    <button class="btn-read" id="readMVV" onclick="toggleRead('readMVV','screenMVV')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Marcar como lido
+    </button>
+  </div>
+  <div class="content-block">
+    <h2>Missão</h2>
+    <p>Ajudar as pessoas a realizarem seus sonhos com soluções imobiliárias seguras, simples e humanas, promovendo excelência nos processos, inovação constante e relacionamentos genuínos, para que cada conquista seja motivo de orgulho compartilhado.</p>
+  </div>
+  <div class="content-block">
+    <h2>Visão</h2>
+    <p>Ser referência em atendimento humanizado e em processos eficientes, reconhecida como a imobiliária que mais valoriza pessoas, cresce de forma sustentável e inspira confiança em cada relação construída.</p>
+  </div>
+  <div class="content-block">
+    <h2>Valores</h2>
+    <div class="values-grid">
+      <div class="value-card"><div class="value-icon">🤝</div><h4>Gente</h4><p>Empatia, respeito e reconhecimento. O sucesso começa com quem está ao nosso lado todos os dias.</p></div>
+      <div class="value-card"><div class="value-icon">⭐</div><h4>Excelência</h4><p>Qualidade, consistência e integração entre setores em tudo o que fazemos.</p></div>
+      <div class="value-card"><div class="value-icon">💡</div><h4>Inovação</h4><p>Melhoria contínua, tecnologia e troca de ideias que transformam nossos processos.</p></div>
+      <div class="value-card"><div class="value-icon">😊</div><h4>Satisfação</h4><p>Cliente no centro de cada decisão, com excelência, agilidade e empatia.</p></div>
+      <div class="value-card"><div class="value-icon">📈</div><h4>Resultado</h4><p>Crescimento sustentável com eficiência, equilíbrio e responsabilidade.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= CULTURA ========================= -->
+<div class="screen" id="screenCulture">
+  <div class="detail-header">
+    <div class="detail-icon red">🌟</div>
+    <div><div class="detail-title">Cultura e Pilares</div><div class="detail-subtitle">Jeito França de Ser e Metodologia dos 5 Pilares</div></div>
+    <button class="btn-read" id="readCulture" onclick="toggleRead('readCulture','screenCulture')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Marcar como lido
+    </button>
+  </div>
+  <div class="content-block">
+    <h2>Nossa Cultura</h2>
+    <p>A cultura da França Imobiliária é guiada por pessoas que acreditam no poder da conexão, da disciplina e do crescimento contínuo. Valorizamos o equilíbrio entre resultados e bem-estar, estimulando um ambiente saudável, colaborativo e focado em evolução.</p>
+    <p>Aqui, metas e métricas claras, além de hábitos positivos, nos impulsionam a transformar objetivos em conquistas coletivas.</p>
+    <p>Nossa cultura reflete quem somos: um time que busca excelência, inova com propósito, coloca a satisfação das pessoas no centro de tudo e celebra cada resultado alcançado com orgulho e gratidão.</p>
+  </div>
+  <div class="content-block">
+    <h2>Metodologia – 5 Pilares</h2>
+    <p style="margin-bottom:14px;font-size:13px;color:var(--text-light)">Princípios que orientam nossas decisões e refletem nosso propósito de realizar sonhos com confiança, humanidade e excelência.</p>
+    <div class="pillars-grid">
+      <div class="pillar-card"><div class="pillar-number">01</div><h4>Gente</h4><p>Fortalecer o engajamento, o orgulho de fazer parte da França e o desenvolvimento contínuo das pessoas.</p></div>
+      <div class="pillar-card"><div class="pillar-number">02</div><h4>Excelência</h4><p>Assegurar qualidade, consistência e integração em todos os processos, com cuidado e propósito em cada detalhe.</p></div>
+      <div class="pillar-card"><div class="pillar-number">03</div><h4>Inovação</h4><p>Estimular a melhoria contínua com uso inteligente da tecnologia e incentivo à proposição de novas ideias.</p></div>
+      <div class="pillar-card"><div class="pillar-number">04</div><h4>Satisfação</h4><p>Garantir excelência no relacionamento e na experiência de cada cliente, com atendimento ágil e humanizado.</p></div>
+      <div class="pillar-card"><div class="pillar-number">05</div><h4>Resultado</h4><p>Promover o crescimento sustentável com eficiência, controle de custos e rentabilidade equilibrada entre as áreas.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= ESTRUTURA ORGANIZACIONAL ========================= -->
+<div class="screen" id="screenOrg">
+  <div class="detail-header">
+    <div class="detail-icon navy">🏛️</div>
+    <div><div class="detail-title">Estrutura Organizacional</div><div class="detail-subtitle">Pilares e hierarquia da empresa</div></div>
+    <button class="btn-read" id="readOrg" onclick="toggleRead('readOrg','screenOrg')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Marcar como lido
+    </button>
+  </div>
+  <div class="content-block">
+    <h2>Níveis da Estrutura</h2>
+    <div class="org-level">
+      <div class="org-level-icon">👑</div>
+      <div><h4>Conselho</h4><p>Papel estratégico e institucional. Atua como guardião da cultura, reputação e expansão da empresa. Toma decisões de alto impacto e apoia diretamente a CEO.</p></div>
+    </div>
+    <div class="org-level">
+      <div class="org-level-icon">🎯</div>
+      <div><h4>Liderança Estratégica</h4><p>Ponte entre o Conselho e as áreas da empresa. Responsável por desdobrar a visão organizacional em planos claros e mensuráveis, com foco em resultados sustentáveis.</p></div>
+    </div>
+    <div class="org-level red-border">
+      <div class="org-level-icon">⚙️</div>
+      <div><h4>Liderança Tática</h4><p>Transforma a estratégia em ação. Coordena equipes, alinha metas e garante que os processos estejam orientados à entrega de resultados.</p></div>
+    </div>
+    <div class="org-level red-border">
+      <div class="org-level-icon">🔧</div>
+      <div><h4>Liderança Operacional</h4><p>Garante o funcionamento eficiente das rotinas e a organização das equipes em campo. Monitora fluxos, resolve gargalos e assegura a excelência nos atendimentos.</p></div>
+    </div>
+    <div class="org-level">
+      <div class="org-level-icon">💼</div>
+      <div><h4>Especialistas</h4><p>Responsáveis pela execução técnica e prática das atividades. Atuam com foco no cliente e nos processos, garantindo a fluidez das operações em cada etapa da jornada.</p></div>
+    </div>
+    <div class="org-level">
+      <div class="org-level-icon">🛠️</div>
+      <div><h4>Especialistas Operacionais</h4><p>Limpeza, Motoboy, Jovem Aprendiz, Consumos, Recepção, Contas a Pagar, Vistoria, França Repara – suporte essencial ao funcionamento da empresa.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= SISTEMA DE METAS ========================= -->
+<div class="screen" id="screenGoals">
+  <div class="detail-header">
+    <div class="detail-icon red">📊</div>
+    <div><div class="detail-title">Sistema de Metas</div><div class="detail-subtitle">Modelo de metas trimestrais e bonificações</div></div>
+    <button class="btn-read" id="readGoals" onclick="toggleRead('readGoals','screenGoals')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Marcar como lido
+    </button>
+  </div>
+  <div class="content-block">
+    <h2>Metas Trimestrais</h2>
+    <p>A França Imobiliária adota, a partir de 2026, um modelo de metas trimestrais para todos os setores. O ano é dividido em quatro períodos de 90 dias, e a performance de cada área e colaborador é medida a cada trimestre.</p>
+    <p>Em cada ciclo, serão estabelecidas novas metas e prioridades, ajustadas conforme o momento e os objetivos estratégicos da empresa, garantindo agilidade, foco e capacidade de adaptação.</p>
+    <p>Cada gestor conduzirá feedbacks trimestrais – coletivos e individuais –, assegurando acompanhamento próximo, reconhecimento dos resultados e direcionamento para o desenvolvimento contínuo.</p>
+  </div>
+  <div class="content-block">
+    <h2>Critério de Bonificação</h2>
+    <div style="overflow-x:auto">
+    <table class="bonus-table">
+      <thead><tr><th>% Atingimento</th><th>Classificação</th><th>Bonificação</th></tr></thead>
+      <tbody>
+        <tr><td>70% a 80%</td><td>Cumprimento Parcial</td><td><span class="bonus-tag">70% do bônus</span></td></tr>
+        <tr><td>81% a 90%</td><td>Atingimento Satisfatório</td><td><span class="bonus-tag">85% do bônus</span></td></tr>
+        <tr><td>91% a 95%</td><td>Atingimento Elevado</td><td><span class="bonus-tag">95% do bônus</span></td></tr>
+        <tr><td>96% a 100%</td><td>Atingimento Pleno</td><td><span class="bonus-tag">100% do bônus</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= MOTOBOY ========================= -->
+<div class="screen" id="screenMotoboy">
+  <div class="detail-header">
+    <div class="detail-icon red">🏍️</div>
+    <div><div class="detail-title">Motoboy</div><div class="detail-subtitle">Especialista Operacional</div></div>
+    <button class="btn-read" id="readMotoboy" onclick="toggleRead('readMotoboy','screenMotoboy')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Marcar como lido
+    </button>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'tab-moto-desc')">Descrição</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-moto-comp')">Competências</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-moto-meta')">Metas</button>
+  </div>
+  <div id="tab-moto-desc" class="tab-content active">
+    <div class="content-block">
+      <h2>O Cargo</h2>
+      <p>O Motoboy é o profissional responsável por executar serviços externos essenciais para o funcionamento da Imobiliária França, garantindo agilidade, segurança e organização no transporte de documentos, chaves, contratos e materiais institucionais.</p>
+      <p>Realiza coletas e entregas externas, auxilia em demandas bancárias e administrativas e apoia a logística de eventos e ações promocionais. Atua com rigoroso controle do que é retirado e entregue, assegurando rastreabilidade e organização.</p>
+      <p>Além disso, realiza visitas a imóveis acompanhando clientes quando necessário, efetua a colocação e retirada de placas de aluguel e venda, e realiza registros fotográficos dos imóveis, contribuindo para a atualização de anúncios e controle do portfólio.</p>
+    </div>
+  </div>
+  <div id="tab-moto-comp" class="tab-content">
+    <div class="comp-list">
+      <div class="comp-item"><div class="comp-num">1</div><div><h5>Agilidade e Organização</h5><p>Executa múltiplas entregas com rapidez, planejamento e controle de rotas.</p></div></div>
+      <div class="comp-item"><div class="comp-num">2</div><div><h5>Discrição e Responsabilidade</h5><p>Cuidado no transporte de documentos e chaves, garantindo sigilo e segurança.</p></div></div>
+      <div class="comp-item"><div class="comp-num">3</div><div><h5>Pontualidade e Cumprimento de Prazos</h5><p>Compromisso com horários, roteiros e entregas dentro dos prazos estabelecidos.</p></div></div>
+      <div class="comp-item"><div class="comp-num">4</div><div><h5>Boa Comunicação</h5><p>Clareza ao receber instruções, reportar entregas e interagir com equipes internas e externas.</p></div></div>
+      <div class="comp-item"><div class="comp-num">5</div><div><h5>Proatividade e Disponibilidade</h5><p>Prontidão para atender demandas emergenciais e apoiar diferentes setores quando necessário.</p></div></div>
+      <div class="comp-item"><div class="comp-num">6</div><div><h5>Atenção aos Detalhes</h5><p>Conferência correta de itens retirados e entregues, evitando extravios ou erros.</p></div></div>
+      <div class="comp-item"><div class="comp-num">7</div><div><h5>Respeito às Normas de Trânsito</h5><p>Condução responsável, segura e alinhada às leis e protocolos de segurança.</p></div></div>
+      <div class="comp-item"><div class="comp-num">8</div><div><h5>Espírito Colaborativo</h5><p>Atuação integrada com os times administrativo, comercial e operacional.</p></div></div>
+      <div class="comp-item"><div class="comp-num">9</div><div><h5>Zelo pelo Veículo e Equipamentos</h5><p>Cuidado com a moto e comunicação preventiva sobre necessidades de manutenção.</p></div></div>
+      <div class="comp-item"><div class="comp-num">10</div><div><h5>Foco em Solução e Eficiência Operacional</h5><p>Capacidade de resolver imprevistos em campo, mantendo a continuidade dos processos.</p></div></div>
+    </div>
+  </div>
+  <div id="tab-moto-meta" class="tab-content">
+    <div class="goal-item"><div class="goal-header"><h4>🤝 Gente</h4><div class="goal-weight">20%</div></div><div class="goal-body"><p>Manter postura ética, profissional e transparente com proprietários, clientes e equipe. Cumprir horários e compromissos. Zelar pelos equipamentos de trabalho. Comunicar problemas imediatamente. Seguir normas de segurança no trânsito e no trabalho.</p><div class="goal-indicator">📌 Indicador: Índice de Conformidade Profissional e Operacional, avaliado através de checklist mensal.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>⭐ Excelência</h4><div class="goal-weight">10%</div></div><div class="goal-body"><p>Realizar fotos dos imóveis com boa iluminação, enquadramento e nitidez, respeitando o padrão visual da empresa. Instalar placas de forma segura, visível e padronizada.</p><div class="goal-indicator">📌 Indicador: Avaliação de qualidade e feedback interno e externo.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>💡 Inovação</h4><div class="goal-weight">10%</div></div><div class="goal-body"><p>Executar melhorias definidas no processo de captação e cadastro de imóveis, seguindo os padrões de fotos, instalação de placas e visitas, conforme orientação da liderança.</p><div class="goal-indicator">📌 Indicador: Aplicação prática das melhorias definidas.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>😊 Satisfação</h4><div class="goal-weight">10%</div></div><div class="goal-body"><p>Garantir atendimento cordial e profissional durante visitas e serviços externos. Apoiar corretores e a equipe interna com informações claras, completas e no tempo adequado.</p><div class="goal-indicator">📌 Indicador: Avaliação de qualidade e feedback interno e externo.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>📈 Resultado</h4><div class="goal-weight">50%</div></div><div class="goal-body"><p>Acompanhamento qualitativo. Manutenção do desempenho dentro dos padrões estabelecidos pela empresa em todos os pilares.</p><div class="goal-indicator">📌 Indicador: Desempenho qualitativo avaliado pela liderança.</div></div></div>
+    <div style="margin-top:16px;padding:14px;background:var(--red-bg);border-radius:10px;border-left:3px solid var(--red)">
+      <div style="font-size:11px;font-weight:700;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Bônus Trimestral</div>
+      <div style="font-size:13px;color:var(--text)">A definir conforme política salarial vigente.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= CAPTADOR EXTERNO ========================= -->
+<div class="screen" id="screenCaptadorExt">
+  <div class="detail-header">
+    <div class="detail-icon navy">🗺️</div>
+    <div><div class="detail-title">Captador Externo</div><div class="detail-subtitle">Prospecção ativa de imóveis em campo</div></div>
+    <button class="btn-read" id="readCaptadorExt" onclick="toggleRead('readCaptadorExt','screenCaptadorExt')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Marcar como lido
+    </button>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'tab-captext-desc')">Descrição</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-captext-comp')">Competências</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-captext-meta')">Metas</button>
+  </div>
+  <div id="tab-captext-desc" class="tab-content active">
+    <div class="content-block">
+      <h2>O Cargo</h2>
+      <p>O Captador Externo é o profissional responsável pela prospecção ativa e contínua de novos imóveis para venda e locação, atuando majoritariamente em campo, com foco em agilidade, presença territorial e geração constante de oportunidades para a Imobiliária França.</p>
+      <p>Atua predominantemente na rua, utilizando moto como meio de deslocamento para ampliar a cobertura geográfica e aumentar a produtividade. Realiza mapeamento de bairros estratégicos, identifica imóveis disponíveis e aborda proprietários de forma ética e profissional.</p>
+      <p>Responsável por reunir dados essenciais do imóvel, registrar fotos, alimentar o CRM e encaminhar as oportunidades qualificadas para o time de captação, vendas ou locação.</p>
+    </div>
+  </div>
+  <div id="tab-captext-comp" class="tab-content">
+    <div class="comp-list">
+      <div class="comp-item"><div class="comp-num">1</div><div><h5>Prospecção Ativa e Abordagem Comercial</h5><p>Identifica oportunidades em campo e aborda proprietários de forma ética, segura e estratégica.</p></div></div>
+      <div class="comp-item"><div class="comp-num">2</div><div><h5>Agilidade e Mobilidade em Campo</h5><p>Desloca-se rapidamente entre regiões, maximizando a produtividade diária de captação.</p></div></div>
+      <div class="comp-item"><div class="comp-num">3</div><div><h5>Comunicação Direta e Persuasiva</h5><p>Apresenta a proposta da imobiliária com clareza, objetividade e poder de convencimento.</p></div></div>
+      <div class="comp-item"><div class="comp-num">4</div><div><h5>Persistência e Resiliência</h5><p>Mantém constância e motivação mesmo diante de recusas e ciclos longos de prospecção.</p></div></div>
+      <div class="comp-item"><div class="comp-num">5</div><div><h5>Conhecimento Territorial e Leitura de Bairro</h5><p>Entendimento dos bairros, perfis de imóveis, dinâmica local e sinais de oportunidade.</p></div></div>
+      <div class="comp-item"><div class="comp-num">6</div><div><h5>Organização e Registro Rápido de Informações</h5><p>Coleta, registra e transmite dados de forma ágil e precisa, mesmo em campo.</p></div></div>
+      <div class="comp-item"><div class="comp-num">7</div><div><h5>Proatividade e Autonomia</h5><p>Atua com independência, iniciativa e foco em resultados, sem depender de demandas passivas.</p></div></div>
+      <div class="comp-item"><div class="comp-num">8</div><div><h5>Relacionamento e Construção de Confiança</h5><p>Cria vínculos rápidos e gera credibilidade junto a proprietários e contatos locais.</p></div></div>
+      <div class="comp-item"><div class="comp-num">9</div><div><h5>Postura Ética e Representação da Marca</h5><p>Atua alinhado aos valores da Imobiliária França, preservando a imagem e reputação da empresa.</p></div></div>
+      <div class="comp-item"><div class="comp-num">10</div><div><h5>Orientação para Resultado e Volume de Captação</h5><p>Foco em metas, constância de entregas e geração contínua de novos imóveis para o portfólio.</p></div></div>
+    </div>
+  </div>
+  <div id="tab-captext-meta" class="tab-content">
+    <div class="goal-item"><div class="goal-header"><h4>🤝 Gente</h4><div class="goal-weight">20%</div></div><div class="goal-body"><p>Manter postura ética, profissional e transparente. Cumprir horários e compromissos. Zelar pela imagem da imobiliária em visitas externas. Trabalhar em colaboração com corretores e equipe interna.</p><div class="goal-indicator">📌 Indicador: Desempenho comportamental e colaborativo mensurado por feedback interno e externo.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>⭐ Excelência</h4><div class="goal-weight">10%</div></div><div class="goal-body"><p>Captar imóveis dentro do perfil estratégico, garantindo informações completas e corretas – valores, condições, documentação, diferenciais e ciência do proprietário para divulgação.</p><div class="goal-indicator">📌 Indicador: Imóveis captados com qualidade e sem retrabalho, mensurados via pesquisas com proprietários e cliente interno.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>💡 Inovação</h4><div class="goal-weight">10%</div></div><div class="goal-body"><p>Identificar novas regiões e oportunidades. Sugerir abordagens diferenciadas. Utilizar ferramentas digitais (CRM, WhatsApp, mapas, fotos, vídeos). Acompanhar tendências do mercado imobiliário.</p><div class="goal-indicator">📌 Indicador: Novas estratégias aplicadas e uso das ferramentas, conforme direcionamento da liderança.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>😊 Satisfação</h4><div class="goal-weight">10%</div></div><div class="goal-body"><p>Garantir atendimento cordial e consultivo ao proprietário, alinhando expectativas de valor e prazo, promovendo transparência sobre todo o processo de captação.</p><div class="goal-indicator">📌 Indicador: Pesquisa direcionada a clientes e corretores.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>📈 Resultado</h4><div class="goal-weight">50%</div></div><div class="goal-body"><p><strong>Vendas:</strong> 90 imóveis residenciais ou comerciais<br><strong>Locação:</strong> 150 imóveis residenciais ou comerciais</p><div class="goal-indicator">📌 Indicador: Relatório trimestral de captações por tipo.</div></div></div>
+    <div style="margin-top:16px;padding:14px;background:var(--red-bg);border-radius:10px;border-left:3px solid var(--red)">
+      <div style="font-size:11px;font-weight:700;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Bônus Trimestral</div>
+      <div style="font-size:13px;color:var(--text)">A definir conforme política salarial vigente.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= ASSISTENTE CAPTAÇÃO ========================= -->
+<div class="screen" id="screenAssistente">
+  <div class="detail-header">
+    <div class="detail-icon red">📋</div>
+    <div><div class="detail-title">Assistente de Captação</div><div class="detail-subtitle">Cadastro, avaliação e qualificação de imóveis</div></div>
+    <button class="btn-read" id="readAssistente" onclick="toggleRead('readAssistente','screenAssistente')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Marcar como lido
+    </button>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'tab-ass-desc')">Descrição</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-ass-comp')">Competências</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-ass-meta')">Metas</button>
+  </div>
+  <div id="tab-ass-desc" class="tab-content active">
+    <div class="content-block">
+      <h2>O Cargo</h2>
+      <p>O Assistente de Captação é o profissional responsável por identificar, avaliar e viabilizar novos imóveis para o portfólio da Imobiliária França, atuando de forma ativa no mercado para garantir a constante renovação e qualidade das ofertas de venda e locação.</p>
+      <p>Realiza pesquisas diárias em plataformas, redes sociais e indicações, agenda visitas com proprietários e investidores, e faz avaliações presenciais dos imóveis, reunindo informações completas como metragem, características, valores, estado de conservação e documentação disponível.</p>
+      <p>Orienta os proprietários quanto a valores, condições de mercado e diferenciais competitivos, com base em estudos comparativos e diretrizes internas. Alimenta o CRM e os sistemas de gestão com dados completos e atualizados.</p>
+      <p>Atua em parceria direta com o Supervisor de Captação, apoiando tarefas administrativas e operacionais do setor, e participando de reuniões de alinhamento com as áreas comerciais, locação e marketing.</p>
+    </div>
+  </div>
+  <div id="tab-ass-comp" class="tab-content">
+    <div class="comp-list">
+      <div class="comp-item"><div class="comp-num">1</div><div><h5>Pesquisa Ativa e Visão de Oportunidade</h5><p>Identifica imóveis com potencial comercial em diferentes canais e fontes.</p></div></div>
+      <div class="comp-item"><div class="comp-num">2</div><div><h5>Organização e Atenção aos Detalhes</h5><p>Cuidado na coleta, registro e validação de informações técnicas e cadastrais dos imóveis.</p></div></div>
+      <div class="comp-item"><div class="comp-num">3</div><div><h5>Comunicação Clara com Proprietários</h5><p>Orienta, negocia e alinha expectativas de forma profissional e respeitosa.</p></div></div>
+      <div class="comp-item"><div class="comp-num">4</div><div><h5>Conhecimento Básico em Avaliação de Imóveis</h5><p>Entendimento de valores de mercado, características relevantes e critérios de precificação.</p></div></div>
+      <div class="comp-item"><div class="comp-num">5</div><div><h5>Olhar Técnico e Analítico</h5><p>Avalia condições físicas, diferenciais e possíveis limitações do imóvel.</p></div></div>
+      <div class="comp-item"><div class="comp-num">6</div><div><h5>Proatividade e Perfil Investigativo</h5><p>Iniciativa para buscar oportunidades, solucionar pendências e apoiar o setor de forma ativa.</p></div></div>
+      <div class="comp-item"><div class="comp-num">7</div><div><h5>Disciplina no Uso de Sistemas (CRM)</h5><p>Registro correto e completo das informações para garantir fluidez no processo comercial.</p></div></div>
+      <div class="comp-item"><div class="comp-num">8</div><div><h5>Relacionamento Interpessoal e Trabalho em Equipe</h5><p>Integração com supervisão, comercial, locação e marketing para ativação eficiente dos imóveis.</p></div></div>
+      <div class="comp-item"><div class="comp-num">9</div><div><h5>Responsabilidade com Prazos e Processos</h5><p>Comprometimento com entregas, visitas agendadas e acompanhamento dos imóveis captados.</p></div></div>
+      <div class="comp-item"><div class="comp-num">10</div><div><h5>Postura Ética e Representação da Marca</h5><p>Atuação com discrição, ética e alinhamento aos valores da Imobiliária França em campo.</p></div></div>
+    </div>
+  </div>
+  <div id="tab-ass-meta" class="tab-content">
+    <div class="goal-item"><div class="goal-header"><h4>🤝 Gente</h4><div class="goal-weight">10%</div></div><div class="goal-body"><p>Atuar de forma alinhada aos padrões da empresa, garantindo engajamento, responsabilidade e participação ativa nas rotinas e treinamentos da área de captação.</p><div class="goal-indicator">📌 Indicador: Participação em no mínimo 10 dos 15 treinamentos realizados no trimestre (peso 8%) e avaliação da liderança (peso 2%).</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>⭐ Excelência</h4><div class="goal-weight">10%</div></div><div class="goal-body"><p>Qualidade nos cadastros de imóveis, garantindo informações completas, corretas, claras e padronizadas.</p><div class="goal-indicator">📌 Indicador: Pesquisa de Qualidade do Cadastro após envio do link ao cliente. Meta: alcançar no mínimo 100 respostas.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>💡 Inovação</h4><div class="goal-weight">10%</div></div><div class="goal-body"><p>Implementar melhorias no processo de captação e cadastro conforme direcionamento da liderança. Realizar 50 avaliações técnicas para clientes com imóveis para venda há mais de 6 meses.</p><div class="goal-indicator">📌 Indicador: Registro no Google Forms.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>😊 Satisfação</h4><div class="goal-weight">10%</div></div><div class="goal-body"><p>Garantir alto nível de satisfação do cliente interno, entregando cadastros organizados, claros e confiáveis.</p><div class="goal-indicator">📌 Indicador: Pesquisa direcionada a corretores e ao time de contratos.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>📈 Resultado</h4><div class="goal-weight">60%</div></div><div class="goal-body"><p><strong>Locação (20%):</strong> 270 imóveis (220 residenciais + 50 comerciais), incluindo 30 captações externas<br><strong>Vendas (20%):</strong> 90 imóveis (75 aptos/casas + 15 outros), incluindo 5 captações externas<br><strong>Placas (10%):</strong> 70 placas<br><strong>Atualizações (10%):</strong> 700 atualizações</p><div class="goal-indicator">📌 Indicador: Relatório trimestral de captação por etapa.</div></div></div>
+    <div style="margin-top:16px;padding:14px;background:var(--red-bg);border-radius:10px;border-left:3px solid var(--red)">
+      <div style="font-size:11px;font-weight:700;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Bônus Trimestral</div>
+      <div style="font-size:24px;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif">R$ 550,00</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= SUPERVISOR ========================= -->
+<div class="screen" id="screenSupervisor">
+  <div class="detail-header">
+    <div class="detail-icon navy">👔</div>
+    <div><div class="detail-title">Supervisor de Captação</div><div class="detail-subtitle">Liderança da equipe e gestão do portfólio</div></div>
+    <button class="btn-read" id="readSupervisor" onclick="toggleRead('readSupervisor','screenSupervisor')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Marcar como lido
+    </button>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'tab-sup-desc')">Descrição</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-sup-comp')">Competências</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-sup-meta')">Metas</button>
+  </div>
+  <div id="tab-sup-desc" class="tab-content active">
+    <div class="content-block">
+      <h2>O Cargo</h2>
+      <p>O Supervisor de Captação é responsável por coordenar todas as etapas do processo de captação de imóveis, assegurando que o portfólio da imobiliária esteja sempre atualizado, diversificado e competitivo.</p>
+      <p>Supervisiona a equipe de captação, formada por assistentes, estagiários e captadores, assegurando que cada imóvel incluído na base esteja alinhado ao perfil estratégico da empresa. Coordena o processo desde o primeiro contato com o proprietário até a publicação final do imóvel.</p>
+      <p>Atua em contato direto com proprietários, construindo relacionamentos estratégicos e visitando imóveis quando necessário para validar informações ou avaliar potencial comercial. Estabelece metas e acompanha indicadores de quantidade e qualidade das captações.</p>
+      <p>Trabalha de forma integrada com marketing para desenvolver campanhas de captação ativa. Revisa novos cadastros diariamente, realiza reuniões semanais com a equipe, acompanha a produtividade dos captadores e orienta melhorias individuais e coletivas.</p>
+    </div>
+  </div>
+  <div id="tab-sup-comp" class="tab-content">
+    <div class="comp-list">
+      <div class="comp-item"><div class="comp-num">1</div><div><h5>Comunicação Clara e Persuasiva</h5><p>Conduz conversas com proprietários e orienta a equipe com clareza, objetividade e influência positiva.</p></div></div>
+      <div class="comp-item"><div class="comp-num">2</div><div><h5>Habilidade de Negociação</h5><p>Negocia condições, valores, exclusividades e aproximações comerciais com equilíbrio estratégico.</p></div></div>
+      <div class="comp-item"><div class="comp-num">3</div><div><h5>Organização e Gestão de Processos</h5><p>Estrutura fluxos claros, padroniza rotinas e garante que cada etapa da captação aconteça de forma organizada.</p></div></div>
+      <div class="comp-item"><div class="comp-num">4</div><div><h5>Análise Técnica e Comercial de Imóveis</h5><p>Avalia características, viabilidade e potencial de retorno dos imóveis considerando demanda e região.</p></div></div>
+      <div class="comp-item"><div class="comp-num">5</div><div><h5>Atenção a Detalhes e Rigor nas Informações</h5><p>Valida documentos, descrições, fotos, valores e dados cadastrais com precisão e qualidade.</p></div></div>
+      <div class="comp-item"><div class="comp-num">6</div><div><h5>Liderança Operacional e Desenvolvimento de Equipe</h5><p>Orienta, acompanha e desenvolve captadores, assistentes e estagiários, promovendo disciplina e produtividade.</p></div></div>
+      <div class="comp-item"><div class="comp-num">7</div><div><h5>Relacionamento Interpessoal e Gestão de Proprietários</h5><p>Cria vínculos positivos e mantém comunicação contínua, estratégica e profissional com proprietários.</p></div></div>
+      <div class="comp-item"><div class="comp-num">8</div><div><h5>Gestão por Indicadores e Orientação a Metas</h5><p>Acompanha métricas de captação, produtividade e qualidade para planejar ações e tomar decisões assertivas.</p></div></div>
+      <div class="comp-item"><div class="comp-num">9</div><div><h5>Parceria com Setores Internos</h5><p>Integra informações com marketing, jurídico, contratos e comercial, garantindo fluidez e eficiência.</p></div></div>
+      <div class="comp-item"><div class="comp-num">10</div><div><h5>Alinhamento à Cultura e aos Valores França</h5><p>Representa o Jeito França de Ser em todas as entregas, com gente, excelência, inovação, satisfação e resultado.</p></div></div>
+    </div>
+  </div>
+  <div id="tab-sup-meta" class="tab-content">
+    <div class="goal-item"><div class="goal-header"><h4>🤝 Gente</h4><div class="goal-weight">10%</div></div><div class="goal-body"><p>Desenvolver a equipe de captação garantindo que 100% dos colaboradores recebam dois feedbacks individuais estruturados no trimestre e participem de pelo menos dois treinamentos técnicos ou comportamentais.</p><div class="goal-indicator">📌 Indicador: Registro de feedback e presença em treinamento.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>⭐ Excelência</h4><div class="goal-weight">10%</div></div><div class="goal-body"><p>Pesquisa de Qualidade do Cadastro implementada. Após o envio do link do imóvel ao cliente, ele avalia clareza, completude, precisão e facilidade de entendimento das informações. Meta: alcançar no mínimo 100 respostas.</p><div class="goal-indicator">📌 Indicador: Número de respostas e avaliação média da pesquisa.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>💡 Inovação</h4><div class="goal-weight">10%</div></div><div class="goal-body"><p>Implementar pelo menos uma melhoria relevante no processo de captação por trimestre: novo script de abordagem, sistema de acompanhamento, automação, checklist estruturado ou integração com marketing.</p><div class="goal-indicator">📌 Indicador: Melhoria implementada e mensurada por ganho de eficiência, aumento de conversão ou redução de erros.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>😊 Satisfação</h4><div class="goal-weight">10%</div></div><div class="goal-body"><p>Avaliação interna direcionada a corretores e ao time de contratos, considerando qualidade e agilidade na entrega, organização das informações, suporte oferecido e facilidade de comunicação.</p><div class="goal-indicator">📌 Indicador: Pesquisa interna com corretores e time de contratos.</div></div></div>
+    <div class="goal-item"><div class="goal-header"><h4>📈 Resultado</h4><div class="goal-weight">60%</div></div><div class="goal-body"><p><strong>Locação (20%):</strong> 500 imóveis – 420 residenciais + 80 comerciais<br><strong>Vendas (20%):</strong> 150 imóveis – 130 aptos/casas + 20 outros<br><strong>Placas (10%):</strong> 130 placas<br><strong>Atualizações (10%):</strong> 1.200 atualizações</p><div class="goal-indicator">📌 Indicador: Relatório trimestral de captação por etapa.</div></div></div>
+    <div style="margin-top:16px;padding:14px;background:var(--red-bg);border-radius:10px;border-left:3px solid var(--red)">
+      <div style="font-size:11px;font-weight:700;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Bônus Trimestral</div>
+      <div style="font-size:24px;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif">R$ 1.000,00</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= GLOSSÁRIO ========================= -->
+<div class="screen" id="screenGlossary">
+  <div class="detail-header">
+    <div class="detail-icon navy">📖</div>
+    <div><div class="detail-title">Glossário</div><div class="detail-subtitle">Termos, siglas e ferramentas da França Imobiliária</div></div>
+    <button class="btn-read" id="readGlossary" onclick="toggleRead('readGlossary','screenGlossary')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Marcar como lido
+    </button>
+  </div>
+  <input type="text" class="gloss-search" placeholder="🔍 Filtrar termos do glossário..." oninput="filterGlossary(this.value)">
+  <div class="gloss-grid" id="glossGrid">
+    <div class="gloss-item" data-term="crm">
+      <div class="gloss-top"><div class="gloss-icon navy">💻</div><div class="gloss-term">CRM</div></div>
+      <p><strong>Customer Relationship Management</strong> – Sistema de gestão de relacionamento com clientes. Na França, é utilizado o <strong>Kurole</strong> para registrar e acompanhar todos os atendimentos, leads e histórico de contatos de forma organizada.</p>
+    </div>
+    <div class="gloss-item" data-term="kurole">
+      <div class="gloss-top"><div class="gloss-icon red">🖥️</div><div class="gloss-term">Kurole</div></div>
+      <p>Plataforma de CRM utilizada pela França Imobiliária para registrar atendimentos, leads e processos comerciais. Todos os corretores devem manter 95% dos atendimentos registrados, completos e corretos nesta ferramenta.</p>
+    </div>
+    <div class="gloss-item" data-term="lais">
+      <div class="gloss-top"><div class="gloss-icon navy">🤖</div><div class="gloss-term">Laís</div></div>
+      <p>Ferramenta comercial utilizada pelos corretores de locação para apoio no atendimento e qualificação de leads. Faz parte do conjunto de ferramentas obrigatórias do setor comercial.</p>
+    </div>
+    <div class="gloss-item" data-term="sigafy">
+      <div class="gloss-top"><div class="gloss-icon red">📱</div><div class="gloss-term">Sigafy</div></div>
+      <p>Plataforma de gestão imobiliária utilizada pelo setor de locação para acompanhamento de processos, contratos e atendimentos. Integrada ao fluxo operacional da França.</p>
+    </div>
+    <div class="gloss-item" data-term="loft">
+      <div class="gloss-top"><div class="gloss-icon navy">🏗️</div><div class="gloss-term">Loft</div></div>
+      <p>Plataforma imobiliária utilizada como ferramenta de apoio comercial, principalmente para gestão de anúncios e captações. Parte do conjunto de ferramentas obrigatórias para corretores de locação.</p>
+    </div>
+    <div class="gloss-item" data-term="nps">
+      <div class="gloss-top"><div class="gloss-icon red">⭐</div><div class="gloss-term">NPS</div></div>
+      <p><strong>Net Promoter Score</strong> – Metodologia de pesquisa de satisfação que mede a lealdade dos clientes em uma escala de 0 a 10. Na França, o mínimo exigido é 10 pesquisas aplicadas por trimestre, com ao menos 80% de satisfação.</p>
+    </div>
+    <div class="gloss-item" data-term="lead">
+      <div class="gloss-top"><div class="gloss-icon navy">🎯</div><div class="gloss-term">Lead</div></div>
+      <p>Potencial cliente que demonstrou interesse em alugar ou comprar um imóvel. Os leads são recebidos e distribuídos pelos canais digitais da imobiliária e devem ser atendidos e registrados no CRM com agilidade.</p>
+    </div>
+    <div class="gloss-item" data-term="portfólio">
+      <div class="gloss-top"><div class="gloss-icon red">🏠</div><div class="gloss-term">Portfólio</div></div>
+      <p>Conjunto total de imóveis disponíveis para venda e locação na França Imobiliária. Manter o portfólio atualizado, diversificado e competitivo é responsabilidade direta da equipe de captação.</p>
+    </div>
+    <div class="gloss-item" data-term="captação">
+      <div class="gloss-top"><div class="gloss-icon navy">🔎</div><div class="gloss-term">Captação</div></div>
+      <p>Processo de identificar, prospectar e incluir novos imóveis no portfólio da imobiliária para venda ou locação. Envolve contato com proprietários, visitas técnicas, registro fotográfico e cadastro no sistema.</p>
+    </div>
+    <div class="gloss-item" data-term="oferta ativa">
+      <div class="gloss-top"><div class="gloss-icon red">📣</div><div class="gloss-term">Oferta Ativa</div></div>
+      <p>Estratégia proativa onde os corretores oferecem imóveis disponíveis diretamente a potenciais clientes, sem aguardar consultas espontâneas. O projeto <strong>Oferta Ativa 30</strong> é uma iniciativa estruturada para este fim.</p>
+    </div>
+    <div class="gloss-item" data-term="5 pilares">
+      <div class="gloss-top"><div class="gloss-icon navy">🏛️</div><div class="gloss-term">5 Pilares</div></div>
+      <p>Metodologia da França Imobiliária baseada em cinco valores fundamentais: <strong>Gente, Excelência, Inovação, Satisfação e Resultado</strong>. As metas trimestrais são distribuídas e ponderadas conforme esses pilares.</p>
+    </div>
+    <div class="gloss-item" data-term="meta trimestral">
+      <div class="gloss-top"><div class="gloss-icon red">📊</div><div class="gloss-term">Meta Trimestral</div></div>
+      <p>Sistema adotado a partir de 2026 onde o desempenho de cada colaborador é avaliado a cada 90 dias. Cada trimestre tem novas metas definidas por pilar, com pesos percentuais específicos para cada cargo.</p>
+    </div>
+    <div class="gloss-item" data-term="bônus">
+      <div class="gloss-top"><div class="gloss-icon navy">💰</div><div class="gloss-term">Bônus Trimestral</div></div>
+      <p>Remuneração variável paga ao final de cada trimestre, proporcional ao percentual de atingimento das metas. Varia de 70% a 100% do valor total do bônus, conforme as faixas de desempenho estabelecidas.</p>
+    </div>
+    <div class="gloss-item" data-term="feedback">
+      <div class="gloss-top"><div class="gloss-icon red">💬</div><div class="gloss-term">Feedback</div></div>
+      <p>Processo formal de retorno sobre o desempenho do colaborador, conduzido pelos gestores. Na França, cada colaborador deve receber no mínimo dois feedbacks individuais por trimestre, registrados em sistema.</p>
+    </div>
+    <div class="gloss-item" data-term="locatário inquilino">
+      <div class="gloss-top"><div class="gloss-icon navy">🤝</div><div class="gloss-term">Locatário / Inquilino</div></div>
+      <p>Pessoa física ou jurídica que aluga um imóvel. O corretor de locação é responsável por atender, qualificar e conduzir o processo do locatário até a assinatura do contrato de locação.</p>
+    </div>
+    <div class="gloss-item" data-term="locador proprietário">
+      <div class="gloss-top"><div class="gloss-icon red">🏡</div><div class="gloss-term">Locador / Proprietário</div></div>
+      <p>Pessoa física ou jurídica dona do imóvel que o disponibiliza para locação ou venda. A França atua como intermediária entre o proprietário e o inquilino/comprador, administrando toda a relação contratual.</p>
+    </div>
+    <div class="gloss-item" data-term="vistoria">
+      <div class="gloss-top"><div class="gloss-icon navy">🔍</div><div class="gloss-term">Vistoria</div></div>
+      <p>Inspeção detalhada do imóvel realizada antes da entrada e saída do inquilino, documentando o estado de conservação. É fundamental para evitar conflitos e proteger os interesses de ambas as partes.</p>
+    </div>
+    <div class="gloss-item" data-term="placa">
+      <div class="gloss-top"><div class="gloss-icon red">🪧</div><div class="gloss-term">Placa</div></div>
+      <p>Sinalizador físico instalado nos imóveis disponíveis para venda ou locação, indicando o contato da imobiliária. A instalação e retirada de placas é uma das responsabilidades do Motoboy e do Captador Externo.</p>
+    </div>
+    <div class="gloss-item" data-term="recadastro atualização">
+      <div class="gloss-top"><div class="gloss-icon navy">🔄</div><div class="gloss-term">Recadastro / Atualização</div></div>
+      <p>Revisão e atualização dos dados de imóveis já cadastrados no sistema, garantindo que as informações (preço, disponibilidade, fotos, condições) estejam sempre corretas e atualizadas nos portais e plataformas.</p>
+    </div>
+    <div class="gloss-item" data-term="jeito franca de ser">
+      <div class="gloss-top"><div class="gloss-icon red">💙</div><div class="gloss-term">Jeito França de Ser</div></div>
+      <p>Expressão que resume a identidade cultural da empresa: a forma como os colaboradores agem, se relacionam e entregam valor. Baseia-se nos 5 pilares e reflete o comprometimento com pessoas, excelência e resultado.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= TERMO ========================= -->
+<div class="screen" id="screenTerm">
+  <div class="detail-header">
+    <div class="detail-icon red">✍️</div>
+    <div><div class="detail-title">Termo de Compromisso</div><div class="detail-subtitle">Declaração de ciência do colaborador</div></div>
+    <button class="btn-read" id="readTerm" onclick="toggleRead('readTerm','screenTerm')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Marcar como lido
+    </button>
+  </div>
+  <div style="background:var(--gray);border-radius:14px;padding:24px;border:1.5px solid var(--border)">
+    <p style="font-size:14px;line-height:1.8;color:var(--text);margin-bottom:16px">
+      Eu, <span style="border-bottom:1px solid var(--navy);padding:0 60px;display:inline-block"> </span>, colaborador(a) da França Imobiliária, declaro que recebi, li atentamente e compreendi todas as informações contidas no Guia Institucional do Colaborador França Imobiliária.
+    </p>
+    <p style="font-size:14px;line-height:1.8;color:var(--text);margin-bottom:16px">
+      Reconheço que este guia reúne as diretrizes que orientam nossa cultura organizacional, missão, visão, valores, responsabilidades, metas e padrões de conduta profissional. Estou ciente de que ele reflete o propósito da França Imobiliária de realizar sonhos com confiança, humanidade e excelência, e que cada colaborador tem papel essencial na consolidação desse propósito.
+    </p>
+    <div style="margin-bottom:16px">
+      <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:10px">Comprometo-me a:</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:10px;align-items:flex-start;background:#fff;padding:10px;border-radius:8px;font-size:13px;color:var(--text)"><span style="color:var(--red);font-weight:700;flex-shrink:0">→</span>Agir de acordo com os valores institucionais – Gente, Excelência, Inovação, Satisfação e Resultado – aplicando-os nas minhas decisões, atitudes e relacionamentos diários.</div>
+        <div style="display:flex;gap:10px;align-items:flex-start;background:#fff;padding:10px;border-radius:8px;font-size:13px;color:var(--text)"><span style="color:var(--red);font-weight:700;flex-shrink:0">→</span>Cumprir as responsabilidades e rotinas da minha função, buscando constantemente o desenvolvimento pessoal e profissional.</div>
+        <div style="display:flex;gap:10px;align-items:flex-start;background:#fff;padding:10px;border-radius:8px;font-size:13px;color:var(--text)"><span style="color:var(--red);font-weight:700;flex-shrink:0">→</span>Utilizar as ferramentas e processos da empresa de forma ética, eficiente e padronizada, respeitando as normas e procedimentos estabelecidos.</div>
+        <div style="display:flex;gap:10px;align-items:flex-start;background:#fff;padding:10px;border-radius:8px;font-size:13px;color:var(--text)"><span style="color:var(--red);font-weight:700;flex-shrink:0">→</span>Promover um ambiente de respeito, colaboração e aprendizado contínuo, contribuindo para a construção de uma equipe forte e engajada.</div>
+        <div style="display:flex;gap:10px;align-items:flex-start;background:#fff;padding:10px;border-radius:8px;font-size:13px;color:var(--text)"><span style="color:var(--red);font-weight:700;flex-shrink:0">→</span>Zelar pela imagem e reputação da empresa, agindo sempre com integridade, transparência e foco no cliente.</div>
+      </div>
+    </div>
+    <div style="display:grid;gap:12px;margin-top:24px">
+      <div style="font-size:13px;color:var(--text)">Nome do Colaborador: <span style="border-bottom:1px solid var(--navy);display:inline-block;width:200px"> </span></div>
+      <div style="font-size:13px;color:var(--text)">Cargo: <span style="border-bottom:1px solid var(--navy);display:inline-block;width:220px"> </span></div>
+      <div style="font-size:13px;color:var(--text)">Assinatura: <span style="border-bottom:1px solid var(--navy);display:inline-block;width:200px"> </span></div>
+      <div style="font-size:13px;color:var(--text)">Data: <span style="border-bottom:1px solid var(--navy);display:inline-block;width:120px"> </span></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:24px;font-style:italic;color:var(--red);font-size:15px;font-family:'Playfair Display',serif">
+    A gente facilita, você realiza!
+  </div>
+</div>
+
+<script>
+// ===== NAVIGATION =====
+let currentScreen = 'screenHome';
+const readState = {};
+
+function openScreen(id) {
+  document.getElementById(currentScreen).classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  currentScreen = id;
+  window.scrollTo(0, 0);
+  document.getElementById('btnBack').classList.add('visible');
+  if (id === 'screenHome') document.getElementById('btnBack').classList.remove('visible');
+}
+
+function goHome() {
+  openScreen('screenHome');
+  document.getElementById('btnBack').classList.remove('visible');
+}
+
+// Back button / browser back
+window.addEventListener('popstate', () => goHome());
+function openScreen(id) {
+  document.getElementById(currentScreen).classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  currentScreen = id;
+  window.scrollTo(0, 0);
+  if (id !== 'screenHome') {
+    history.pushState({ screen: id }, '', '');
+    document.getElementById('btnBack').classList.add('visible');
+  } else {
+    document.getElementById('btnBack').classList.remove('visible');
+  }
+}
+window.addEventListener('popstate', () => {
+  document.getElementById(currentScreen).classList.remove('active');
+  currentScreen = 'screenHome';
+  document.getElementById('screenHome').classList.add('active');
+  document.getElementById('btnBack').classList.remove('visible');
+  window.scrollTo(0, 0);
+});
+
+// ===== READ TOGGLE =====
+function toggleRead(btnId, screenId) {
+  const btn = document.getElementById(btnId);
+  const isRead = readState[screenId];
+  readState[screenId] = !isRead;
+  if (!isRead) {
+    btn.classList.add('read');
+    btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Lido ✓';
+  } else {
+    btn.classList.remove('read');
+    btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Marcar como lido';
+  }
+}
+
+// ===== TABS =====
+function switchTab(btn, tabId) {
+  const tabBar = btn.closest('.tab-bar');
+  const screen = btn.closest('.screen');
+  tabBar.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  screen.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+}
+
+// ===== SEARCH =====
+const searchIndex = [
+  { label: 'Nossa História', tag: 'Institucional', screen: 'screenHistory' },
+  { label: 'O Que Fazemos', tag: 'Institucional', screen: 'screenWhatWeDo' },
+  { label: 'Missão, Visão e Valores', tag: 'Institucional', screen: 'screenMVV' },
+  { label: 'Cultura e Pilares', tag: 'Institucional', screen: 'screenCulture' },
+  { label: 'Estrutura Organizacional', tag: 'Institucional', screen: 'screenOrg' },
+  { label: 'Sistema de Metas', tag: 'Institucional', screen: 'screenGoals' },
+  { label: 'Motoboy', tag: 'Cargo', screen: 'screenMotoboy' },
+  { label: 'Captador Externo', tag: 'Cargo', screen: 'screenCaptadorExt' },
+  { label: 'Assistente de Captação', tag: 'Cargo', screen: 'screenAssistente' },
+  { label: 'Supervisor de Captação', tag: 'Cargo', screen: 'screenSupervisor' },
+  { label: 'Glossário', tag: 'Referência', screen: 'screenGlossary' },
+  { label: 'Termo de Compromisso', tag: 'Referência', screen: 'screenTerm' },
+  { label: 'CRM – Kurole', tag: 'Glossário', screen: 'screenGlossary' },
+  { label: 'NPS – Pesquisa de Satisfação', tag: 'Glossário', screen: 'screenGlossary' },
+  { label: 'Metas Trimestrais', tag: 'Glossário', screen: 'screenGoals' },
+  { label: 'Bônus Trimestral', tag: 'Glossário', screen: 'screenGoals' },
+  { label: 'Oferta Ativa 30', tag: 'Processo', screen: 'screenGlossary' },
+  { label: 'Portfólio de Imóveis', tag: 'Conceito', screen: 'screenGlossary' },
+  { label: 'Carlos França – Fundador', tag: 'Pessoas', screen: 'screenHistory' },
+  { label: 'Carla França – CEO', tag: 'Pessoas', screen: 'screenHistory' },
+  { label: 'Rodrigo França – Expansão', tag: 'Pessoas', screen: 'screenHistory' },
+  { label: 'Jeito França de Ser', tag: 'Cultura', screen: 'screenCulture' },
+  { label: '5 Pilares: Gente, Excelência, Inovação, Satisfação, Resultado', tag: 'Cultura', screen: 'screenCulture' },
+];
+
+function openSearch() {
+  document.getElementById('searchOverlay').classList.add('visible');
+  setTimeout(() => document.getElementById('searchInput').focus(), 100);
+}
+function closeSearch() {
+  document.getElementById('searchOverlay').classList.remove('visible');
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchResults').innerHTML = '<div class="search-empty">Digite para pesquisar conteúdo do guia</div>';
+}
+function closeSearchIfOut(e) {
+  if (e.target === document.getElementById('searchOverlay')) closeSearch();
+}
+function doSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const res = document.getElementById('searchResults');
+  if (!q) { res.innerHTML = '<div class="search-empty">Digite para pesquisar conteúdo do guia</div>'; return; }
+  const matches = searchIndex.filter(i => i.label.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q));
+  if (!matches.length) { res.innerHTML = '<div class="search-empty">Nenhum resultado encontrado</div>'; return; }
+  res.innerHTML = matches.map(m => `<div class="search-result-item" onclick="searchGo('${m.screen}')"><span class="tag">${m.tag}</span><span class="label">${m.label}</span></div>`).join('');
+}
+function searchGo(screen) {
+  closeSearch();
+  openScreen(screen);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+
+// ===== GLOSSARY FILTER =====
+function filterGlossary(q) {
+  const items = document.querySelectorAll('.gloss-item');
+  q = q.toLowerCase();
+  items.forEach(item => {
+    const term = item.dataset.term || '';
+    const text = item.textContent.toLowerCase();
+    item.style.display = (text.includes(q) || term.includes(q)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
